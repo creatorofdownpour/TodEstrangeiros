@@ -148,6 +148,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const sortBy =
       document.querySelector(".filter-btn.active")?.dataset.sort || "recent";
     renderSubmissions(pageType === "home" ? null : pageType, sortBy);
+
+    // Deep-link: if URL hash is #submission-{id}, scroll to and open that card
+    handleDeepLink();
   }
 
   // Set active nav link
